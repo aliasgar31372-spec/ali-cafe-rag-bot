@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Cafe — Table-Tent QR &amp; Website Widget</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="cafe-header no-print">
+    <div class="brand-wrap">
+      <div class="brand-badge" aria-hidden="true">AC</div>
+      <div class="brand-text">
+        <h1 class="brand-title">Ali Cafe QR &amp; Website Embed</h1>
+        <p class="brand-sub">Table-Tent QR Generator &amp; PC Chat Widget</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="nav-pill" href="/">Back to Chat</a>
+      <a class="nav-pill" href="/admin">Staff Admin</a>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="card">
+      <h2 class="no-print">1. Table-Tent QR Code</h2>
+      <p class="no-print">
+        Enter the public URL customers should open on their phones (for example, your local network IP or public HTTPS URL), then print or download the QR card.
+      </p>
+
+      <div class="form-row no-print">
+        <input id="qrUrlInput" class="text-input" type="url" placeholder="https://assistant.alicafe.example" />
+        <button id="updateQrBtn" class="btn-primary" type="button">Update QR</button>
+        <button id="printQrBtn" class="btn-secondary" type="button">Print Table Tent</button>
+        <a id="downloadQrLink" class="btn-secondary" href="/api/qr" download="ali-cafe-qr.png">Download PNG</a>
+      </div>
+
+      <div class="qr-preview-box">
+        <h3 style="margin:0 0 4px;color:#2c1a12;">Ali Cafe Instant Assistant</h3>
+        <p style="margin:0 0 14px;font-size:0.86rem;color:#6c5b50;">
+          Scan for Menu &amp; Prices, Today's Deals, Halal &amp; Organic Certs, and Opening Hours
+        </p>
+        <img id="qrImage" src="/api/qr" alt="Ali Cafe Assistant QR Code" />
+        <p id="qrUrlCaption" style="margin:12px 0 0;font-size:0.78rem;color:#6c5b50;word-break:break-all;"></p>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>2. Embeddable PC Website Chat Widget</h2>
+      <p>Paste this single snippet before <code>&lt;/body&gt;</code> on Ali Cafe's main website to add a floating chat bubble:</p>
+      <pre class="code-box" id="widgetSnippet"></pre>
+      <button id="copySnippetBtn" class="btn-secondary" type="button">Copy Embed Snippet</button>
+      <span id="copyConfirm" style="margin-left:10px;font-size:0.85rem;color:#2d6a4f;" hidden>Copied!</span>
+    </section>
+  </main>
+
+  <script>
+    const originUrl = window.location.origin;
+    const qrUrlInput = document.getElementById("qrUrlInput");
+    const qrImage = document.getElementById("qrImage");
+    const qrUrlCaption = document.getElementById("qrUrlCaption");
+    const downloadQrLink = document.getElementById("downloadQrLink");
+    const widgetSnippet = document.getElementById("widgetSnippet");
+    const copyConfirm = document.getElementById("copyConfirm");
+
+    function refreshQr(targetUrl) {
+      const clean = (targetUrl || originUrl).trim();
+      const apiSrc = `/api/qr?url=${encodeURIComponent(clean)}`;
+      qrImage.src = apiSrc;
+      downloadQrLink.href = apiSrc;
+      qrUrlCaption.textContent = clean;
+      widgetSnippet.textContent = `<script src="${clean.replace(/\/+$/, "")}/widget.js" defer><\/script>`;
+    }
+
+    qrUrlInput.value = originUrl;
+    refreshQr(originUrl);
+
+    document.getElementById("updateQrBtn").addEventListener("click", () => {
+      refreshQr(qrUrlInput.value);
+    });
+
+    document.getElementById("printQrBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("copySnippetBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(widgetSnippet.textContent);
+        copyConfirm.hidden = false;
+        setTimeout(() => { copyConfirm.hidden = true; }, 2000);
+      } catch {
+        // Ignore clipboard errors in restricted contexts.
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Cafe — Staff Admin</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="cafe-header">
+    <div class="brand-wrap">
+      <div class="brand-badge" aria-hidden="true">AC</div>
+      <div class="brand-text">
+        <h1 class="brand-title">Ali Cafe Staff Admin</h1>
+        <p class="brand-sub">Update Menu, Deals, Certificates &amp; Re-index KB</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="nav-pill" href="/">Customer Chat</a>
+      <a class="nav-pill" href="/qr">QR &amp; Embed</a>
+      <button id="logoutBtn" class="nav-pill" type="button" hidden>Log Out</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div id="statusBanner" class="status-banner" hidden></div>
+
+    <section id="loginCard" class="card">
+      <h2>Staff Sign-In</h2>
+      <p>Enter the staff admin password to upload updated files or re-index the knowledge base.</p>
+      <form id="loginForm" class="form-row">
+        <input
+          id="passwordInput"
+          class="text-input"
+          type="password"
+          placeholder="Admin password"
+          autocomplete="current-password"
+          required
+        />
+        <button class="btn-primary" type="submit">Unlock Admin</button>
+      </form>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section class="card">
+        <h2>Upload or Replace Knowledge Base File</h2>
+        <p>Supported formats: <code>.md</code>, <code>.json</code>, and <code>.pdf</code> (max 10 MB).</p>
+        <form id="uploadForm">
+          <div class="form-row">
+            <input id="fileInput" class="text-input" type="file" accept=".md,.json,.pdf" required />
+            <input
+              id="categoryInput"
+              class="text-input"
+              type="text"
+              placeholder="Optional PDF category (e.g. halal_certification)"
+            />
+          </div>
+          <div class="form-row">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.9rem;">
+              <input id="autoReindexInput" type="checkbox" checked />
+              Re-index immediately after upload
+            </label>
+            <button class="btn-primary" type="submit">Upload File</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="form-row" style="justify-content:space-between;">
+          <div>
+            <h2 style="margin-bottom:4px;">Knowledge Base Files</h2>
+            <p id="indexMeta" style="margin:0;font-size:0.85rem;color:#6c5b50;"></p>
+          </div>
+          <button id="reindexBtn" class="btn-secondary" type="button">One-Click Re-Index</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="kb-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Category</th>
+                <th>Last Updated</th>
+                <th>Size</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="filesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

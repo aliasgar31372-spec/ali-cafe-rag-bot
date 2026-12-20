@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "cafe_name": "Ali Cafe",
+    "data_status": "SAMPLE_REFERENCE_DATA (replace with verified figures before launch)",
+    "category": "menu_and_prices",
+    "currency": "CAD",
+    "last_updated": "2026-12-15",
+    "source_file": "menu_prices.json"
+  },
+  "categories": [
+    {
+      "name": "Organic Coffee & Hot Drinks",
+      "items": [
+        {
+          "name": "House Organic Drip Coffee",
+          "sizes": {
+            "Small (12oz)": 3.25,
+            "Medium (16oz)": 3.75,
+            "Large (20oz)": 4.25
+          },
+          "description": "Single-origin certified organic medium roast.",
+          "organic_coffee": true,
+          "allergens": []
+        },
+        {
+          "name": "Ali Signature Cardamom Latte",
+          "sizes": {
+            "Small (12oz)": 4.95,
+            "Medium (16oz)": 5.5,
+            "Large (20oz)": 6.1
+          },
+          "description": "Double organic espresso steamed with milk and freshly ground green cardamom.",
+          "organic_coffee": true,
+          "allergens": [
+            "Dairy (oat/almond milk available +$0.75)"
+          ]
+        },
+        {
+          "name": "Karak Chai",
+          "sizes": {
+            "Small (12oz)": 4.25,
+            "Medium (16oz)": 4.85
+          },
+          "description": "Slow-simmered black tea with evaporated milk, cardamom, and saffron.",
+          "organic_coffee": false,
+          "allergens": [
+            "Dairy"
+          ]
+        },
+        {
+          "name": "Iced Organic Caramel Macchiato",
+          "sizes": {
+            "Medium (16oz)": 5.75,
+            "Large (20oz)": 6.35
+          },
+          "description": "Chilled organic espresso layered over milk, ice, and house caramel.",
+          "organic_coffee": true,
+          "allergens": [
+            "Dairy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Halal Mains & Wraps",
+      "items": [
+        {
+          "name": "Halal Chicken Shawarma Wrap",
+          "price": 12.95,
+          "halal_certified": true,
+          "description": "Marinated Halal chicken thigh, garlic toum, pickles, and lettuce in warm saj bread.",
+          "allergens": [
+            "Gluten",
+            "Sesame (optional tahini)"
+          ]
+        },
+        {
+          "name": "Halal Beef Kofta Panini",
+          "price": 14.25,
+          "halal_certified": true,
+          "description": "Spiced Halal ground beef kofta, grilled halloumi, roasted peppers, and sumac mayo.",
+          "allergens": [
+            "Gluten",
+            "Dairy",
+            "Egg"
+          ]
+        },
+        {
+          "name": "Crispy Falafel & Hummus Bowl",
+          "price": 13.5,
+          "halal_certified": true,
+          "vegan": true,
+          "description": "Herb-packed chickpea falafel, creamy hummus, tabbouleh, and warm pita.",
+          "allergens": [
+            "Sesame",
+            "Gluten"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bakery & Desserts",
+      "items": [
+        {
+          "name": "Za'atar & Cheese Croissant",
+          "price": 4.75,
+          "halal_certified": true,
+          "description": "Flaky butter croissant topped with wild thyme za'atar and akkawi cheese.",
+          "allergens": [
+            "Gluten",
+            "Dairy",
+            "Sesame"
+          ]
+        },
+        {
+          "name": "Pistachio Baklava Cheesecake",
+          "price": 7.5,
+          "halal_certified": true,
+          "description": "Creamy baked cheesecake on a crisp honey-pistachio phyllo crust (gelatin-free).",
+          "allergens": [
+            "Gluten",
+            "Dairy",
+            "Tree Nuts (Pistachio)",
+            "Egg"
+          ]
+        }
+      ]
+    }
+  ]
+}

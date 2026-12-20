@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "cafe_name": "Ali Cafe",
+    "data_status": "SAMPLE_REFERENCE_DATA (replace with verified details before launch)",
+    "category": "store_timings",
+    "last_updated": "2026-12-15",
+    "source_file": "store_timings.json"
+  },
+  "branch": {
+    "name": "Ali Cafe \u2014 Sample Main Branch",
+    "address": "123 Sample Crescent, Calgary, AB (Reference Placeholder)",
+    "phone": "(403) 555-0199 (Sample)",
+    "email": "hello@alicafe.example (Sample)",
+    "hours": {
+      "Monday": "7:30 AM - 9:00 PM",
+      "Tuesday": "7:30 AM - 9:00 PM",
+      "Wednesday": "7:30 AM - 9:00 PM",
+      "Thursday": "7:30 AM - 9:00 PM",
+      "Friday": "7:30 AM - 10:30 PM (Kitchen pause 1:00 PM - 2:00 PM for Jummah)",
+      "Saturday": "8:30 AM - 10:30 PM",
+      "Sunday": "8:30 AM - 9:00 PM"
+    },
+    "holiday_notes": "Sample policy: Open on most statutory holidays with weekend hours (8:30 AM - 9:00 PM). Closed on Eid al-Fitr and Eid al-Adha mornings until 12:00 PM."
+  }
+}

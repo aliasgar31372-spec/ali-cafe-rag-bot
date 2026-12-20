@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2C1A12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ali Cafe Assistant</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="cafe-header">
+      <div class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">AC</div>
+        <div class="brand-text">
+          <h1 class="brand-title">Ali Cafe Assistant</h1>
+          <p class="brand-sub">100% Halal Kitchen &bull; Certified Organic Coffee</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" class="nav-pill install-btn" hidden type="button">Install App</button>
+        <a class="nav-pill" href="/qr">QR &amp; Embed</a>
+        <a class="nav-pill hide-xs" href="/admin">Staff Admin</a>
+      </div>
+    </header>
+
+    <section class="chips-section" aria-label="Quick topics">
+      <p class="chips-label">Quick Questions</p>
+      <div class="chips-grid" id="quickChips">
+        <button class="chip-btn" type="button" data-prompt="What are today's deals and promotions at Ali Cafe?">Today's Deals</button>
+        <button class="chip-btn" type="button" data-prompt="What are Ali Cafe's Halal meat certification details (certifying body, certificate number, and expiry date)?">Halal Meat Cert</button>
+        <button class="chip-btn" type="button" data-prompt="Tell me about Ali Cafe's organic coffee beans, roaster origin, and organic certification.">Organic Coffee</button>
+        <button class="chip-btn" type="button" data-prompt="Show me the full menu and prices at Ali Cafe.">Full Menu &amp; Prices</button>
+        <button class="chip-btn" type="button" data-prompt="What are Ali Cafe's opening hours, Friday Jummah schedule, and branch contact details?">Opening Hours</button>
+        <button class="chip-btn" type="button" data-prompt="Share Ali Cafe's customer FAQs (parking, Wi-Fi, seating, dairy-free milk, catering, takeout).">FAQs</button>
+      </div>
+    </section>
+
+    <main class="chat-stream" id="chatStream" aria-live="polite">
+      <div class="welcome-card">
+        <h2>Assalamu Alaikum &amp; Welcome to Ali Cafe!</h2>
+        <p>
+          Ask me anything about our Halal menu, prices, daily combos, organic coffee sourcing,
+          certifications, or store timings. Answers come directly from Ali Cafe's verified records.
+        </p>
+        <div class="trust-badges">
+          <span class="trust-badge">Zero Login Required</span>
+          <span class="trust-badge">Verified Menu &amp; Certs</span>
+          <span class="trust-badge">Mobile PWA Ready</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="composer-bar">
+      <form class="composer-form" id="chatForm">
+        <input
+          id="chatInput"
+          class="composer-input"
+          type="text"
+          placeholder="Ask about menu, Halal cert, deals, hours..."
+          autocomplete="off"
+          maxlength="1000"
+          aria-label="Ask Ali Cafe Assistant"
+          required
+        />
+        <button id="sendBtn" class="send-btn" type="submit">Ask</button>
+      </form>
+    </footer>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

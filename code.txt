@@ -1,0 +1,23 @@
+Role & Goal:
+Act as a full-stack AI engineer. Build and deploy a production-ready, zero-hassle RAG Customer Assistant for Ali Cafe that customers can access seamlessly on both Mobile (iOS/Android browsers as an installable PWA) and PC (Desktop web browser) without downloading a native app or logging in.
+
+1. Knowledge Base & RAG Pipeline:
+- Create a `/knowledge_base` directory ingesting Markdown, JSON, and PDF files covering:
+  * Deals & daily combos
+  * Halal options & dietary separation notes
+  * Halal meat certification (certifying body, certificate number, expiry date)
+  * Organic coffee bean certification (roaster origin, organic certifier, batch details)
+  * Menu items & prices
+  * Store timings & branch contact details
+  * Customer FAQs (parking, Wi-Fi, seating, catering, takeout, refunds)
+- Implement clean document chunking with metadata tags (`category`, `last_updated`, `source_file`) and a fast vector store (e.g., ChromaDB, FAISS, or pgvector) paired with semantic + keyword hybrid search.
+- Enforce strict grounding: answer ONLY from retrieved context, show source citations (e.g., certificate name or menu section), and politely direct customers to Ali Cafe staff if a detail is missing from the knowledge base.
+
+2. Hassle-Free Mobile & PC Frontend (Responsive PWA):
+- Build a fast, mobile-first Progressive Web App (`manifest.json` + service worker) with a warm cafe UI that adapts smoothly from 360px mobile screens to wide PC monitors.
+- Include one-tap quick-action chips on the home screen: "Today's Deals", "Halal Meat Cert", "Organic Coffee", "Full Menu & Prices", "Opening Hours", and "FAQs".
+- Add a QR code generator page/endpoint so Ali Cafe can print table-tent QR codes for instant customer mobile access, plus an embeddable JS chat widget snippet for the cafe's PC website.
+
+3. Admin Update & Antigravity Verification Workflow:
+- Include a simple password-protected `/admin` upload page so staff can update menu prices, deals, timings, or renewed Halal/organic certificates and trigger one-click re-indexing.
+- Use `/plan` first to outline the folder structure and tech stack, build the backend and frontend in parallel, and run `/browser` tests on both mobile (390x844) and desktop (1280x800) viewports to verify zero layout overflow and accurate RAG responses.

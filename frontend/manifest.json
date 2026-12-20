@@ -1,0 +1,25 @@
+{
+  "name": "Ali Cafe Assistant",
+  "short_name": "Ali Cafe",
+  "description": "Ask Ali Cafe about our 100% Halal menu, organic coffee, daily deals, certificates, and store hours.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF5EE",
+  "theme_color": "#2C1A12",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
