@@ -1,2 +1,0 @@
-[tool.vercel]
-entry point="backend.main:app"
